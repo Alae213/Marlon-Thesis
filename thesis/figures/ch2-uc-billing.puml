@@ -1,0 +1,39 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #EEF4FF
+  BorderColor #4A6FA5
+  ArrowColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFDE7
+  BorderColor #F9A825
+}
+skinparam rectangle {
+  BackgroundColor #F9F9F9
+  BorderColor #AAAAAA
+}
+
+left to right direction
+
+actor "Store Owner\n/ Admin" as Owner
+actor "Platform" as Platform
+
+rectangle "Billing" {
+  usecase "Unlock Store Subscription" as UC13
+  usecase "Process Payment Event" as UC14
+
+  UC13 .> UC14 : <<include>>
+}
+
+rectangle "Multi-Store Management" {
+  usecase "Manage\nMultiple Stores" as UC18
+  usecase "Accept Store Invitation" as UC19
+}
+
+Owner --> UC13
+Owner --> UC18
+Owner --> UC19
+
+Platform --> UC14
+@enduml

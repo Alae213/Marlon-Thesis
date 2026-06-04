@@ -1,0 +1,76 @@
+sequenceDiagram
+    participant MB as Merchant Browser
+    participant CV as Convex
+
+    Note over MB: === Part 1 — Single Order: Status Transition ===
+
+    MB->>CV: mutation: updateOrderStatus(orderId, status, note?)
+    CV->>CV: assertOrderOwnership(ctx, orderId) — requires owner role
+    CV->>CV: assertOrderUnlocked(order)
+    CV->>CV: assertOrderStatusTransition(currentStatus, newStatus, "merchant")
+    alt Illegal transition
+        CV-->>MB: Error: Invalid status transition
+    end
+
+    alt New status is "confirmed"
+        CV->>CV: Check order.lastCallOutcome === "answered"
+        alt No answered call
+            CV-->>MB: Error: Confirmation requires answered call
+        end
+    end
+
+    alt New status is "cod_reconciled"
+        CV-->>MB: Error: Use reconcileCodPayment mutation
+    end
+
+    CV->>CV: Patch order: status, timeline, updatedAt
+    CV->>CV: syncBlockedPhoneForStatusChange(...)
+    CV->>CV: appendTimelineEvent(order, newStatus, note, ...)
+    CV->>CV: upsertOrderDigest(ctx, order)
+    CV->>CV: recordDeliveryEvent(orderId, eventType, ...) — analytics side effect
+    alt Status changed to "confirmed" or "cancelled"
+        CV->>CV: trigger push notification
+    end
+    CV-->>MB: Updated order via real-time subscription
+
+    Note over MB: === Part 2 — Assign/Reassign Orders ===
+
+    MB->>CV: mutation: reassignOrder(orderId, targetMembershipId)
+    CV->>CV: assertStoreRole(ctx, storeId, "admin") — admin or owner
+    CV->>CV: assertOrderUnlocked(order)
+    CV->>CV: Verify target membership is active + valid role
+    CV->>CV: Patch order.assignedMembershipId
+    CV->>CV: sendOrderAssignedPushNotification(assignee, orderId, orderNumber)
+    CV-->>MB: { previousMemberId, newMemberId }
+
+    Note over MB: === Part 3 — Bulk Operations ===
+
+    MB->>CV: mutation: bulkUpdateStatus(orderIds[], newStatus)
+    loop Each order
+        CV->>CV: assertOrderOwnership — owner required
+        CV->>CV: assertOrderUnlocked
+        CV->>CV: Validate transition
+        CV->>CV: Patch + timeline + digest
+    end
+
+    MB->>CV: mutation: bulkDeleteOrders(orderIds[])
+    loop Each order
+        CV->>CV: assertOrderOwnership — owner required
+        CV->>CV: assertOrderUnlocked
+        CV->>CV: Patch order.status = "cancelled" or delete
+    end
+
+    Note over MB: === Part 4 — COD Reconciliation ===
+
+    MB->>CV: mutation: reconcileCodPayment(orderId, note?)
+    CV->>CV: assertOrderOwnership(ctx, orderId) — owner only
+    CV->>CV: assertOrderUnlocked(order)
+    CV->>CV: assertCanReconcileCodPayment(order.status, order.codPaymentStatus)
+    alt Cannot reconcile
+        CV-->>MB: Error: Order not eligible for COD reconciliation
+    end
+    CV->>CV: Patch order.codPaymentStatus = "reconciled", timeline
+    CV->>CV: appendTimelineEvent(order, "cod_reconciled", ...)
+    CV->>CV: upsertOrderDigest(ctx, order)
+    CV->>CV: triggerCodCollectedNotification(storeOwnerId, orderId)
+    CV-->>MB: COD reconciled — order updated

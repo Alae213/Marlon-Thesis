@@ -1,0 +1,31 @@
+graph TB
+    subgraph MerchantSide["Merchant Dashboard"]
+        M_P["Upgrade for $15\n(Polar button)"]
+        M_C["Pay 2000 DA\n(Chargily button)"]
+    end
+
+    subgraph Providers["Payment Providers"]
+        POLAR["Polar\n$15 / store / month"]
+        CHARGILY["Chargily Pay\n2000 DZD / store / month\nCIB · EDAHABIA · Visa"]
+    end
+
+    subgraph NextJS["Next.js API Routes"]
+        WH_P["POST /api/polar/webhook\nHMAC-SHA256 verify"]
+        WH_C["POST /api/webhooks/chargily\nHMAC-SHA256 verify"]
+    end
+
+    subgraph Convex["Convex"]
+        PA[("paymentAttempts\nintent · pending")]
+        PE[("paymentEvidence\nappend-only · idempotent")]
+        BP[("storeBillingPeriods")]
+        STATE["store.subscription = active\npaidUntil = now + 30 days"]
+    end
+
+    M_P -->|"create checkout"| POLAR
+    M_C -->|"create checkout"| CHARGILY
+    POLAR -->|"subscription.active webhook"| WH_P
+    CHARGILY -->|"checkout.paid webhook"| WH_C
+    WH_P -->|"verify + dedupe"| PE
+    WH_C -->|"verify + dedupe"| PE
+    PE -->|"applyCanonicalUnlock"| BP
+    BP --> STATE

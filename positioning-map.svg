@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="720" height="560" fill="#ffffff"/>
+
+  <!-- Quadrant shading: top-right (Marlon's space) -->
+  <rect x="360" y="80" width="260" height="220" fill="#EFF6FF"/>
+
+  <!-- Axes -->
+  <line x1="100" y1="520" x2="620" y2="520" stroke="#334155" stroke-width="2"/>
+  <line x1="100" y1="520" x2="100" y2="80"  stroke="#334155" stroke-width="2"/>
+
+  <!-- Mid divider lines -->
+  <line x1="360" y1="80" x2="360" y2="520" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="100" y1="300" x2="620" y2="300" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Axis labels -->
+  <text x="360" y="548" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">Local-market fit  (low &#8594; high)</text>
+  <text x="62" y="300" text-anchor="middle" font-size="14" font-weight="700" fill="#334155" transform="rotate(-90 62 300)">UX &amp; accessibility  (low &#8594; high)</text>
+
+  <!-- Quadrant note -->
+  <text x="490" y="100" text-anchor="middle" font-size="11" fill="#93C5FD" font-style="italic">local + accessible (open space)</text>
+
+  <!-- Competitor points -->
+  <!-- WooCommerce -->
+  <circle cx="162" cy="441" r="6" fill="#7C3AED"/>
+  <text x="172" y="445" font-size="12.5" fill="#475569">WooCommerce</text>
+  <!-- Shopify -->
+  <circle cx="214" cy="278" r="6" fill="#16A34A"/>
+  <text x="224" y="282" font-size="12.5" fill="#475569">Shopify</text>
+  <!-- YouCan -->
+  <circle cx="360" cy="247" r="6" fill="#0EA5E9"/>
+  <text x="370" y="251" font-size="12.5" fill="#475569">YouCan</text>
+  <!-- Ayor -->
+  <circle cx="506" cy="388" r="6" fill="#6366F1"/>
+  <text x="516" y="392" font-size="12.5" fill="#475569">Ayor</text>
+  <!-- SetShop -->
+  <circle cx="542" cy="423" r="6" fill="#0891B2"/>
+  <text x="552" y="427" font-size="12.5" fill="#475569">SetShop</text>
+  <!-- Flex DZ -->
+  <circle cx="464" cy="450" r="6" fill="#E11D48"/>
+  <text x="474" y="454" font-size="12.5" fill="#475569">Flex DZ</text>
+  <!-- Marlon (highlighted) -->
+  <circle cx="568" cy="124" r="10" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="2"/>
+  <text x="555" y="112" text-anchor="end" font-size="14" font-weight="700" fill="#1E3A8A">Marlon</text>
+
+  <!-- Group brackets text -->
+  <text x="180" y="70" text-anchor="middle" font-size="11" fill="#94A3B8" font-style="italic">global platforms</text>
+  <text x="520" y="500" text-anchor="middle" font-size="11" fill="#94A3B8" font-style="italic">local platforms</text>
+</svg>

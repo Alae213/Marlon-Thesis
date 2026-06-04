@@ -1,0 +1,24 @@
+graph LR
+    subgraph Mobile["Mobile App (apps/mobile/)"]
+        ER["Expo Router\n(file-based navigation)"]
+        CK_EX["Clerk Expo SDK\n(auth + session)"]
+        CV_SDK["Convex Client SDK\n(queries + mutations)"]
+        UI["React Native UI\n(NativeWind + Reanimated)"]
+        PN["Expo Notifications\n(push tokens)"]
+    end
+
+    subgraph Backend["Convex Cloud"]
+        QF["Query Functions"]
+        MF["Mutation Functions"]
+    end
+
+    subgraph Auth["Clerk"]
+        CK_SVC["Clerk Auth Service"]
+    end
+
+    ER --> UI
+    CK_EX --> CK_SVC
+    CK_EX --> CV_SDK
+    CV_SDK --> QF
+    CV_SDK --> MF
+    PN --> MF

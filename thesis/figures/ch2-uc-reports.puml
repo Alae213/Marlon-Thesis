@@ -1,0 +1,14 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Store Owner" as Owner
+actor "Store Admin" as Admin
+
+rectangle "Analysis & Reports" {
+  usecase "View Dashboard Statistics" as UC22
+}
+
+Owner --> UC22
+Admin --> UC22
+@enduml

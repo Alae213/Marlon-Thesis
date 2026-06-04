@@ -1,0 +1,16 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Unauthenticated Visitor" as Visitor
+
+rectangle "Onboarding (Mobile)" {
+  usecase "Answer Pre-Signup\nQuestionnaire" as UC23
+  usecase "Sign Up with Google" as UC24
+
+  UC24 .> UC23 : <<include>>
+}
+
+Visitor --> UC23
+Visitor --> UC24
+@enduml

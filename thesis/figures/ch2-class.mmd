@@ -1,0 +1,420 @@
+classDiagram
+    %% ── Commerce Domain ──
+    class Store {
+        +Id _id
+        +String ownerId
+        +String name
+        +String slug
+        +String description
+        +String billingState
+        +Number dailyOrderCount
+        +String dailyOrderDayKey
+        +Number paidUntil
+        +Number lockedAt
+        +Number createdAt
+        +Number updatedAt
+    }
+
+    class Product {
+        +Id _id
+        +String storeId
+        +String name
+        +Number basePrice
+        +Number oldPrice
+        +String description
+        +String[] images
+        +String category
+        +Variant[] variants
+        +Boolean isArchived
+        +Number sortOrder
+        +Number createdAt
+        +Number updatedAt
+    }
+
+    class ProductDigest {
+        +Id _id
+        +Id productId
+        +String storeId
+        +String name
+        +Number basePrice
+        +String primaryImage
+        +String category
+        +Boolean isArchived
+        +Number sortOrder
+        +Number createdAt
+        +Number updatedAt
+    }
+
+    class Order {
+        +Id _id
+        +String storeId
+        +String orderNumber
+        +String customerName
+        +String customerPhone
+        +String customerWilaya
+        +String customerCommune
+        +String customerAddress
+        +OrderItem[] products
+        +Number subtotal
+        +Number deliveryCost
+        +Number total
+        +String status
+        +String codPaymentStatus
+        +String trackingNumber
+        +String deliveryProvider
+        +String[] riskFlags
+        +Boolean isLocked
+        +Id checkoutAttemptId
+        +Number createdAt
+        +Number updatedAt
+    }
+
+    class OrderDigest {
+        +Id _id
+        +Id orderId
+        +String storeId
+        +String orderNumber
+        +String customerName
+        +String customerPhone
+        +String customerWilaya
+        +String status
+        +Number total
+        +Number productsCount
+        +String primaryProductName
+        +String primaryProductImage
+        +String[] riskFlags
+        +Boolean isLocked
+        +Number createdAt
+        +Number updatedAt
+    }
+
+    class OrderTimelineEvent {
+        +Id _id
+        +Id orderId
+        +String storeId
+        +String status
+        +String previousStatus
+        +String actorId
+        +String actorRole
+        +String note
+        +Number createdAt
+    }
+
+    class OrderCallEvent {
+        +Id _id
+        +Id orderId
+        +String storeId
+        +String outcome
+        +String notes
+        +Number createdAt
+    }
+
+    class CheckoutAttempt {
+        +Id _id
+        +String storeId
+        +String attemptKey
+        +String lifecycle
+        +Number productCount
+        +String customerPhoneLast4
+        +String customerWilaya
+        +Id convertedOrderId
+        +Number startedAt
+        +Number submittedAt
+        +Number convertedAt
+        +Number createdAt
+        +Number updatedAt
+    }
+
+    class BlockedPhone {
+        +Id _id
+        +Id storeId
+        +String normalizedPhone
+        +String status
+        +Id blockedByOrderId
+        +Number createdAt
+        +Number updatedAt
+    }
+
+    class SiteContent {
+        +Id _id
+        +String storeId
+        +String section
+        +Any content
+        +Number updatedAt
+    }
+
+    class StoreCustomization {
+        +Id _id
+        +Id storeId
+        +NavbarConfig navbar
+        +HeroConfig hero
+        +Number createdAt
+        +Number updatedAt
+    }
+
+    class DeliveryPricing {
+        +Id _id
+        +String storeId
+        +String wilaya
+        +Number homeDelivery
+        +Number officeDelivery
+        +Number updatedAt
+    }
+
+    %% ── Team & Access Domain ──
+    class User {
+        +Id _id
+        +String clerkId
+        +String email
+        +String firstName
+        +String lastName
+        +String phone
+        +String image
+        +NotificationPreferences notificationPreferences
+        +OnboardingAnswers onboardingAnswers
+        +Number createdAt
+        +Number updatedAt
+    }
+
+    class StoreMembership {
+        +Id _id
+        +Id storeId
+        +String userId
+        +String role
+        +String status
+        +String assignmentMode
+        +Number assignmentWeight
+        +Boolean adminSeesAllOrders
+        +String grantedByUserId
+        +String source
+        +String permissionsVersion
+        +Number createdAt
+        +Number updatedAt
+    }
+
+    class StoreInvite {
+        +Id _id
+        +Id storeId
+        +String invitedByUserId
+        +String inviteeUserId
+        +String inviteeEmail
+        +String status
+        +String roleOnAcceptance
+        +String source
+        +Number createdAt
+        +Number updatedAt
+    }
+
+    class StoreAccessRequest {
+        +Id _id
+        +Id storeId
+        +String requesterUserId
+        +String status
+        +Number requestedAt
+        +Number resolvedAt
+        +String resolvedByUserId
+        +Id resolvedMembershipId
+        +Number updatedAt
+    }
+
+    class StoreTeamSettings {
+        +Id _id
+        +Id storeId
+        +Boolean adminsCanPromoteStaff
+        +Boolean staffCanCreateManualOrders
+        +Boolean defaultAdminSeesAllOrders
+        +Number activityRetentionDays
+        +String policyVersion
+        +Number createdAt
+        +Number updatedAt
+    }
+
+    class StoreAssignmentState {
+        +Id _id
+        +Id storeId
+        +Number sequenceCursor
+        +Number sequenceRevision
+        +Number lastResolvedAt
+        +Id lastResolvedMembershipId
+        +Id lastResolvedOrderId
+        +Number createdAt
+        +Number updatedAt
+    }
+
+    class StoreNotification {
+        +Id _id
+        +String recipientUserId
+        +Id storeId
+        +String type
+        +String status
+        +Any payload
+        +Number readAt
+        +Number createdAt
+        +Number updatedAt
+    }
+
+    class StoreActivityEvent {
+        +Id _id
+        +Id storeId
+        +String actorUserId
+        +String actorRole
+        +String actionType
+        +String targetType
+        +String targetId
+        +String visibility
+        +Any metadata
+        +Number createdAt
+        +Number retentionExpiresAt
+    }
+
+    %% ── Billing Domain ──
+    class StoreBillingPeriod {
+        +Id _id
+        +Id storeId
+        +String status
+        +Number startedAt
+        +Number endsAt
+        +Number activatedAt
+        +String activationSource
+        +Number priceUsdCents
+        +String policyVersion
+        +Id evidencePaymentAttemptId
+        +String notes
+        +Number createdAt
+        +Number updatedAt
+    }
+
+    class PaymentAttempt {
+        +Id _id
+        +Id storeId
+        +String initiatedByUserId
+        +String provider
+        +String purpose
+        +String status
+        +Number amountCents
+        +String currency
+        +String idempotencyKey
+        +Object requestSnapshot
+        +Id resolvedMembershipId
+        +Number createdAt
+        +Number updatedAt
+        +Number expiresAt
+    }
+
+    class PaymentEvidence {
+        +Id _id
+        +Id paymentAttemptId
+        +Id storeId
+        +String provider
+        +String eventType
+        +String verificationStatus
+        +String verificationMethod
+        +String payloadHash
+        +Any payloadRedacted
+        +Id duplicateOfEvidenceId
+        +Number appliedAt
+        +Id appliedBillingPeriodId
+        +Number receivedAt
+    }
+
+    %% ── Delivery Domain ──
+    class DeliveryCredentials {
+        +Id _id
+        +Id storeId
+        +String provider
+        +String algorithm
+        +String ciphertextHex
+        +String ivHex
+        +Number createdAt
+        +Number updatedAt
+    }
+
+    class DeliveryDispatchRateLimit {
+        +Id _id
+        +String key
+        +Id storeId
+        +String userId
+        +Number count
+        +Number resetAt
+        +Number updatedAt
+    }
+
+    class DeliveryAnalyticsEvent {
+        +Id _id
+        +Id storeId
+        +String orderId
+        +String eventType
+        +String provider
+        +String region
+        +String trackingNumber
+        +String reason
+        +Number createdAt
+    }
+
+    class DeliveryAnalyticsRollup {
+        +Id _id
+        +Id storeId
+        +String dayKey
+        +String provider
+        +String region
+        +Number attempted
+        +Number dispatched
+        +Number delivered
+        +Number failed
+        +Number rts
+        +Number completed
+        +Number updatedAt
+    }
+
+    class RateLimit {
+        +Id _id
+        +String userId
+        +String action
+        +Number windowStart
+        +Number count
+    }
+
+    %% ── Commerce Relationships ──
+    Store "1" --> "0..*" Product : contains
+    Store "1" --> "0..*" Order : receives
+    Store "1" --> "1" StoreCustomization : owns
+    Store "1" --> "0..*" DeliveryPricing : configures
+    Store "1" --> "0..*" SiteContent : publishes
+    Store "1" --> "0..*" CheckoutAttempt : tracks
+    Store "1" --> "0..*" BlockedPhone : maintains
+
+    Product "1" --> "1" ProductDigest : summarized by
+    Order "1" --> "1" OrderDigest : summarized by
+    Order "1" --> "0..*" OrderTimelineEvent : logs
+    Order "1" --> "0..*" OrderCallEvent : tracks calls in
+    CheckoutAttempt "0..1" --> "0..1" Order : converts to
+
+    %% ── Team & Access Relationships ──
+    User "1" --> "0..*" StoreMembership : holds
+    User "1" --> "0..*" StoreNotification : receives
+
+    Store "1" --> "0..*" StoreMembership : grants
+    Store "1" --> "0..*" StoreInvite : issues
+    Store "1" --> "0..*" StoreAccessRequest : processes
+    Store "1" --> "1" StoreTeamSettings : configures
+    Store "1" --> "1" StoreAssignmentState : maintains
+    Store "1" --> "0..*" StoreActivityEvent : logs
+
+    StoreInvite "0..1" --> "0..1" StoreMembership : creates on accept
+    StoreAccessRequest "0..1" --> "0..1" StoreMembership : creates on approve
+
+    %% ── Billing Relationships ──
+    Store "1" --> "0..*" StoreBillingPeriod : has
+    Store "1" --> "0..*" PaymentAttempt : initiates
+    Store "1" --> "0..1" StoreBillingPeriod : currentUnlockPeriod
+
+    PaymentAttempt "1" --> "0..*" PaymentEvidence : verified by
+    PaymentEvidence "0..1" --> "0..1" StoreBillingPeriod : activates
+
+    %% ── Delivery Relationships ──
+    Store "1" --> "0..*" DeliveryCredentials : stores encrypted
+    Store "1" --> "0..*" DeliveryDispatchRateLimit : enforces
+    Store "1" --> "0..*" DeliveryAnalyticsEvent : records
+    Store "1" --> "0..*" DeliveryAnalyticsRollup : aggregates into
+
+    DeliveryAnalyticsEvent "0..*" --> "1" DeliveryAnalyticsRollup : rolled up into

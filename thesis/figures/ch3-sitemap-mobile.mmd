@@ -1,0 +1,28 @@
+graph TB
+    HOME["/ — Store List"] --> SIGN["/auth/sign-in\nGoogle OAuth"]
+    HOME --> ONB["/onboarding\nPre-signup"]
+    HOME --> PROF["/profile\nUser Profile"]
+    HOME --> STORE["/store/[storeSlug]"]
+
+    subgraph StoreSection["Store Tab Navigation"]
+        ORD["Orders Tab"] --> ORD_DET["/orders/[orderId]\nOrder Detail"]
+        PROD_TAB["Products Tab"] --> PROD_DET["/products/[id]\nProduct Detail"]
+        PROD_TAB --> PROD_EDIT["/products/[id]/edit\nEdit Product"]
+        PROD_TAB --> PROD_NEW["/products/new\nNew Product"]
+        ANAL_TAB["Analytics Tab"]
+        EDIT_TAB["Editor Tab"]
+        SET_TAB["Settings Tab"]
+        SET_TAB --> S1["Store Info"]
+        SET_TAB --> S2["Delivery Pricing"]
+        SET_TAB --> S3["Courier Integration"]
+        SET_TAB --> S4["Billing"]
+        SET_TAB --> S5["Teams"]
+        SET_TAB --> S6["Notifications"]
+        SET_TAB --> S7["Profile"]
+    end
+
+    STORE --> ORD
+    STORE --> PROD_TAB
+    STORE --> ANAL_TAB
+    STORE --> EDIT_TAB
+    STORE --> SET_TAB

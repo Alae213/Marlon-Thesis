@@ -1,0 +1,31 @@
+graph TB
+    subgraph Clients["Clients"]
+        WEB["Web Browser"]
+        MOB["Mobile App"]
+    end
+
+    subgraph Vercel["Frontend — Vercel"]
+        NJ["Next.js\n(SSR pages)"]
+    end
+
+    subgraph Convex["Backend — Convex Cloud"]
+        FN["Functions\nquery · mutation · action"]
+        DB[("Database\n+ File Storage")]
+        SC["Scheduled Jobs\n(crons.ts)"]
+    end
+
+    subgraph External["External Services"]
+        CL["Clerk\n(Auth)"]
+        BI["Polar · Chargily\n(Billing)"]
+        DL["Yalidine · ZR Express\n(Delivery)"]
+    end
+
+    WEB -->|"Convex SDK — WebSocket"| FN
+    MOB -->|"Convex SDK — WebSocket"| FN
+    WEB -->|"HTTP"| NJ
+    NJ -->|"HTTP API"| FN
+    FN <-->|"read / write"| DB
+    SC -->|"triggers"| FN
+    FN -->|"JWT verify"| CL
+    FN -->|"webhook / checkout"| BI
+    FN -->|"shipment API"| DL

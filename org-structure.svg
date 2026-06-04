@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="760" height="470" fill="#ffffff"/>
+
+  <!-- Company box -->
+  <rect x="230" y="24" width="300" height="64" rx="8" fill="#1D4ED8"/>
+  <text x="380" y="50" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">Marlon</text>
+  <text x="380" y="72" text-anchor="middle" font-size="11" fill="#DBEAFE">Startup (Decree 1275) · Boumerdès incubator</text>
+
+  <!-- Connectors -->
+  <line x1="380" y1="88" x2="380" y2="120" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="140" y1="120" x2="620" y2="120" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="140" y1="120" x2="140" y2="150" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="380" y1="120" x2="380" y2="150" stroke="#94A3B8" stroke-width="1.5"/>
+  <line x1="620" y1="120" x2="620" y2="150" stroke="#94A3B8" stroke-width="1.5"/>
+
+  <!-- Co-founder 1 -->
+  <rect x="30" y="150" width="220" height="104" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="140" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">Amine Toubal Sghir</text>
+  <text x="140" y="198" text-anchor="middle" font-size="11" fill="#1E40AF">CEO — business &amp; operations</text>
+  <text x="140" y="216" text-anchor="middle" font-size="11" fill="#1E40AF">Partnerships, billing,</text>
+  <text x="140" y="234" text-anchor="middle" font-size="11" fill="#1E40AF">go-to-market</text>
+
+  <!-- Co-founder 2 -->
+  <rect x="270" y="150" width="220" height="104" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="380" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">Belkhiri Abdessamad</text>
+  <text x="380" y="198" text-anchor="middle" font-size="11" fill="#1E40AF">CTO — backend &amp; infra</text>
+  <text x="380" y="216" text-anchor="middle" font-size="11" fill="#1E40AF">Delivery/payment APIs,</text>
+  <text x="380" y="234" text-anchor="middle" font-size="11" fill="#1E40AF">security</text>
+
+  <!-- Co-founder 3 -->
+  <rect x="510" y="150" width="220" height="104" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="620" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">Bougandoura Abdelhak</text>
+  <text x="620" y="198" text-anchor="middle" font-size="11" fill="#1E40AF">Product &amp; Design</text>
+  <text x="620" y="216" text-anchor="middle" font-size="11" fill="#1E40AF">UI/UX, web &amp; mobile</text>
+  <text x="620" y="234" text-anchor="middle" font-size="11" fill="#1E40AF">frontend</text>
+
+  <!-- Future hires -->
+  <line x1="380" y1="254" x2="380" y2="300" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="120" y="300" width="520" height="120" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="380" y="328" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B">Planned hires (post-traction / funding)</text>
+  <text x="380" y="356" text-anchor="middle" font-size="11.5" fill="#64748B">Customer support &amp; merchant onboarding</text>
+  <text x="380" y="378" text-anchor="middle" font-size="11.5" fill="#64748B">Growth / sales &amp; agency partnerships</text>
+  <text x="380" y="400" text-anchor="middle" font-size="11.5" fill="#64748B">Additional engineering (scaling &amp; new features)</text>
+</svg>

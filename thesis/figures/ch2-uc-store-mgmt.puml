@@ -1,0 +1,38 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #EEF4FF
+  BorderColor #4A6FA5
+  ArrowColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFDE7
+  BorderColor #F9A825
+}
+skinparam rectangle {
+  BackgroundColor #F9F9F9
+  BorderColor #AAAAAA
+}
+
+left to right direction
+
+actor "Store Owner\n/ Admin" as Owner
+
+rectangle "Store Management" {
+  usecase "Create Store" as UC1
+  usecase "Edit Store Settings" as UC2
+  usecase "Customize Storefront" as UC3
+  usecase "Manage Products" as UC4
+  usecase "Configure Delivery Pricing" as UC5
+  usecase "Connect Delivery Integration" as UC6
+
+  UC3 .> UC2 : <<extend>>
+}
+
+Owner --> UC1
+Owner --> UC2
+Owner --> UC3
+Owner --> UC4
+Owner --> UC5
+Owner --> UC6
+@enduml

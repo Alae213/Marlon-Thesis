@@ -1,0 +1,52 @@
+sequenceDiagram
+    participant MA as Mobile App
+    participant AS as AsyncStorage
+    participant CK as Clerk
+    participant CV as Convex
+
+    Note over MA: User taps "Get Started" on sign-in screen
+    Note over MA: "I Already Have Account" → direct Google OAuth (skips questionnaire)
+
+    MA->>AS: Read stored onboarding state (key: marlon_onboarding_v1)
+    alt Stored state found (within 7-day TTL, not completed)
+        AS-->>MA: Restore step + partial answers
+    else No stored state
+        AS-->>MA: Start from step 0, empty answers
+    end
+
+    Note over MA: === Step 1 — Selling Stage (single-select) ===
+    MA->>MA: User selects one option
+    MA->>AS: Persist { step: 0, answers: { sellingStage } }
+
+    Note over MA: === Step 2 — Discovery Channel (multi-select) ===
+    MA->>MA: User selects one or more options
+    MA->>AS: Persist { step: 1, answers: { ..., heardFrom[] } }
+
+    Note over MA: === Step 3 — Operational Bottlenecks (multi-select) ===
+    MA->>MA: User selects one or more options
+    MA->>AS: Persist { step: 2, answers: { ..., bottlenecks[] } }
+
+    Note over MA: === Step 4 — Expected Daily Orders (single-select) ===
+    MA->>MA: User selects one option
+    Note over MA: CTA changes from "Continue" to "Sign up with Google"
+
+    MA->>CK: startOAuthFlow({ strategy: "oauth_google" })
+    CK-->>MA: Google sign-in UI
+
+    alt User completes Google sign-in
+        CK-->>MA: { createdSessionId, setActive }
+        MA->>CK: setActive({ session: createdSessionId })
+        CK-->>MA: Session established — JWT available
+
+        MA->>CV: mutation: saveOnboardingAnswers({ sellingStage, heardFrom, bottlenecks, expectedDailyOrders })
+        CV->>CV: requireCurrentUser(ctx) — verify JWT
+        CV->>CV: Patch users record: onboardingAnswers = { ...answers, savedAt }
+        CV-->>MA: Answers saved
+
+        MA->>AS: Clear onboarding state (completed)
+        MA->>MA: router.replace("/") — navigate to store list
+
+    else User cancels OAuth
+        MA->>MA: Return to last question screen
+        Note over MA: Answers preserved in AsyncStorage for resume
+    end

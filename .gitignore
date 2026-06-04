@@ -1,0 +1,13 @@
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Obsidian workspace config
+.obsidian/
+
+# Temp files
+*.tmp
+*.swp
+*.bak
+~$*

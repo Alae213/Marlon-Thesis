@@ -1,0 +1,60 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #EEF4FF
+  BorderColor #4A6FA5
+  ArrowColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFDE7
+  BorderColor #F9A825
+}
+skinparam rectangle {
+  BackgroundColor #F9F9F9
+  BorderColor #AAAAAA
+}
+skinparam linetype ortho
+
+left to right direction
+
+actor "Store Owner\n/ Admin" as Owner
+actor "Store Staff" as Staff
+actor "End Customer" as Customer
+actor "Platform" as Platform
+
+rectangle "Store Management" {
+  usecase "Create & Manage Store" as GUC1
+}
+
+rectangle "Order Operations" {
+  usecase "Process Orders &\nDispatch Shipments" as GUC2
+}
+
+rectangle "Team & Access" {
+  usecase "Manage Team\nMembers & Roles" as GUC4
+}
+
+rectangle "Public Storefront" {
+  usecase "Browse Catalog\n& Checkout" as GUC5
+}
+
+rectangle "Analysis & Reports" {
+  usecase "View Statistics\n& Reports" as GUC7
+}
+
+rectangle "Billing" {
+  usecase "Manage Subscription" as GUC3
+}
+
+Owner --> GUC1
+Owner --> GUC2
+Owner --> GUC3
+Owner --> GUC4
+Owner --> GUC7
+
+Staff --> GUC2
+
+Customer --> GUC5
+
+Platform --> GUC3
+@enduml

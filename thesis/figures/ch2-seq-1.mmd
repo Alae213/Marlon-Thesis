@@ -1,0 +1,55 @@
+sequenceDiagram
+    participant MB as Merchant Browser
+    participant Clerk as Clerk
+    participant NJ as Next.js
+    participant CV as Convex
+
+    Note over MB: === Part 1 — Sign-In ===
+
+    MB->>Clerk: Sign in with email/password or OAuth
+    Clerk-->>MB: Clerk JWT + session token
+
+    MB->>NJ: GET /dashboard — JWT in cookie
+    NJ->>Clerk: Verify JWT (middleware)
+    Clerk-->>NJ: Identity verified
+    NJ->>CV: query: getViewerStoreAccess(slug)
+    CV->>CV: ctx.auth.getUserIdentity() — extract Clerk JWT
+    alt Identity not verified
+        CV-->>NJ: Error: Unauthorized
+        NJ-->>MB: Redirect to /sign-in
+    end
+
+    CV->>CV: Look up user by clerkId in users table
+    CV->>CV: Query storeMemberships for caller
+    CV->>CV: Resolve actorRole (owner / admin / staff)
+    CV-->>NJ: Store list + role + capabilities
+    NJ-->>MB: Server-rendered dashboard HTML
+
+    Note over MB: === Part 2 — Profile Update ===
+
+    MB->>CV: mutation: updateUserMetadata(displayNameOverride, avatarOverrideStorageId)
+    CV->>CV: requireCurrentUser(ctx) — verify JWT
+    CV->>CV: Patch users record (displayName, avatar)
+    CV-->>MB: { success: true }
+
+    MB->>CV: mutation: updateUserTheme(clerkId, theme)
+    CV->>CV: Update theme preference
+    CV-->>MB: Theme saved
+
+    MB->>CV: mutation: updateNotificationPreferences(preferences)
+    CV->>CV: requireCurrentUser(ctx) — verify JWT
+    CV->>CV: Patch notificationPreferences on user record
+    CV-->>MB: Preferences saved
+
+    Note over MB: === Part 3 — Account Deletion ===
+
+    MB->>CV: mutation: deleteUserAccount()
+    CV->>CV: requireCurrentUser(ctx) — verify JWT
+    CV->>CV: Check for active stores owned by user
+    alt Has active stores
+        CV-->>MB: Error: Cannot delete — transfer or archive stores first
+    else No active stores
+        CV->>CV: Delete all storeMemberships for user
+        CV->>CV: Delete user record
+        CV-->>MB: Account deleted — sign out
+    end

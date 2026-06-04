@@ -1,0 +1,37 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #EEF4FF
+  BorderColor #4A6FA5
+  ArrowColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFDE7
+  BorderColor #F9A825
+}
+skinparam rectangle {
+  BackgroundColor #F9F9F9
+  BorderColor #AAAAAA
+}
+
+left to right direction
+
+actor "Store Owner\n/ Admin" as Owner
+actor "Store Staff" as Staff
+
+rectangle "Team & Access" {
+  usecase "Invite Team Member" as UC7
+  usecase "Approve Access Request" as UC8
+  usecase "Assign Role" as UC9
+  usecase "Request Store Access" as UC20
+
+  UC7 .> UC9 : <<include>>
+  UC8 .> UC9 : <<include>>
+}
+
+Owner --> UC7
+Owner --> UC8
+Owner --> UC9
+
+Staff --> UC20
+@enduml

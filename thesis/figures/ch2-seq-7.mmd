@@ -1,0 +1,35 @@
+sequenceDiagram
+    participant MB as Merchant Browser
+    participant CV as Convex
+
+    MB->>CV: mutation: createProduct(storeId, name, basePrice, description, images[], variants[], ...)
+
+    CV->>CV: assertStoreOwnership(ctx, storeId) — owner only
+    CV->>CV: Validate required fields (name, basePrice)
+    CV->>CV: Normalize image URLs
+
+    alt Validation failure
+        CV-->>MB: Error: Missing required fields
+    end
+
+    CV->>CV: Insert products record
+    Note over CV: Variants stored inline as array field on products record:
+    Note over CV: variants: [{ name, options: [{ name, priceModifier }] }]
+
+    CV->>CV: upsertProductDigest(ctx, product)
+    Note over CV: Digest stores: storeId, productId, name, basePrice, imageThumb
+
+    CV-->>MB: productId returned
+    Note over MB: Product appears in editor product list (real-time subscription)
+
+    MB->>CV: mutation: updateProduct(productId, ...)
+    CV->>CV: assertStoreOwnership(ctx, storeId) — owner only
+    CV->>CV: Patch products record (name, price, images, variants, archived, etc.)
+    CV->>CV: upsertProductDigest(ctx, updatedProduct)
+    CV-->>MB: Product updated
+
+    MB->>CV: mutation: archiveProduct(productId)
+    CV->>CV: assertStoreOwnership(ctx, storeId) — owner only
+    CV->>CV: Patch product.isArchived = true
+    CV->>CV: upsertProductDigest(ctx, product)
+    CV-->>MB: Product archived

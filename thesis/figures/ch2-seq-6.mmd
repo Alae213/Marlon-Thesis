@@ -1,0 +1,79 @@
+sequenceDiagram
+    participant OB as Owner/Admin Browser
+    participant CV as Convex
+    participant SB as Staff Browser
+
+    Note over OB: === Path A — Owner Invites by Email ===
+
+    OB->>CV: mutation: inviteUserByEmail(storeId, email)
+    CV->>CV: assertStoreRole(ctx, storeId, "admin") — admin or owner
+    CV->>CV: requireUser(ctx) — verify caller identity
+    CV->>CV: canAddStaff(store) — check billing policy
+    alt Staff invites disabled
+        CV-->>OB: Error: Requires paid store
+    end
+
+    CV->>CV: Check if user exists by email
+    alt User exists
+        CV->>CV: Invite linked to existing userId
+    else User does not exist
+        CV->>CV: Invite linked to email only (creates Clerk user on accept)
+    end
+
+    CV->>CV: generateSecureToken() — random token
+    CV->>CV: SHA-256 hash of token stored as inviteTokenHash
+    CV->>CV: Insert storeInvites record (status: "pending", roleOnAcceptance: "staff")
+    alt Existing user found
+        CV->>CV: Record in-app notification for recipient
+    end
+    CV-->>OB: Invite created — share link with token
+
+    Note over CV,SB: Clerk sends invitation email with accept link (Implemented)
+    Note over OB,SB: No manual link sharing needed — Clerk handles delivery
+
+    Note over SB: === Path A continued — Staff Accepts ===
+
+    SB->>CV: query: getInviteAcceptanceContext(inviteId, token?)
+    CV->>CV: Validate invite exists + status === "pending"
+    CV->>CV: Check token hash matches (for email invites)
+    alt Invalid / expired invite
+        CV-->>SB: Error: Invalid invite
+    end
+    CV-->>SB: Store name, inviter, role
+
+    SB->>CV: mutation: acceptInvite(inviteId) or acceptEmailInvite(inviteId, token)
+    CV->>CV: requireUser(ctx) — staff must be signed in
+    CV->>CV: Validate invite still pending
+    CV->>CV: Verify caller identity matches invite (or handle mismatch)
+    alt Identity mismatch
+        CV->>CV: Set status = "mismatch_review"
+        CV-->>SB: Error: Account mismatch — pending review
+    else Identity matches
+        CV->>CV: Insert storeMemberships record (role: "staff", status: "active")
+        CV->>CV: Mark invite as consumed (status: "accepted")
+        CV-->>SB: Membership confirmed — redirect to dashboard
+    end
+
+    Note over OB: Owner sees new member appear in team list (real-time subscription)
+
+    Note over SB: === Path B — Staff Requests Access ===
+
+    SB->>CV: mutation: requestStoreAccess(storeId)
+    CV->>CV: requireUser(ctx) — staff must be signed in
+    CV->>CV: Check not already a member
+    CV->>CV: Insert storeInvites record (status: "requested", source: "access_request")
+    CV->>CV: Notify store admins via in-app notification
+    CV-->>SB: Access request submitted — pending admin approval
+
+    OB->>CV: mutation: approveAccessRequest(inviteId)
+    CV->>CV: assertStoreRole(ctx, storeId, "admin") — admin or owner
+    CV->>CV: Validate request is pending
+    CV->>CV: Insert storeMemberships (role: "staff", status: "active")
+    CV->>CV: Mark invite as approved
+    CV->>CV: sendTeamPushNotification(request_approved, ...)
+    CV-->>OB: Request approved — staff added to team
+
+    OB->>CV: mutation: rejectAccessRequest(inviteId)
+    CV->>CV: Mark invite as rejected
+    CV->>CV: sendTeamPushNotification(request_rejected, ...)
+    CV-->>OB: Request rejected

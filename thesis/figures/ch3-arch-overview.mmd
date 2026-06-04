@@ -1,0 +1,30 @@
+graph TB
+    subgraph ClientLayer["Client Layer"]
+        B["Web Browser\n(Merchant Dashboard\n+ Customer Storefront)"]
+        MA["Mobile App\n(React Native + Expo)"]
+    end
+
+    subgraph FrontendLayer["Frontend Layer — Vercel"]
+        NJ["Next.js 16\n(App Router + Middleware)"]
+    end
+
+    subgraph BackendLayer["Backend Layer — Convex Cloud"]
+        CV["Convex Cloud\n(Database + Functions + Storage)"]
+    end
+
+    subgraph ExternalLayer["External Services Layer"]
+        AUTH["Auth\n(Clerk)"]
+        BILL["Billing\n(Polar + Chargily Pay)"]
+        DEL["Delivery Services"]
+    end
+
+    B -->|"Convex SDK"| CV
+    B -->|"HTTP request (page load)"| NJ
+    MA -->|"Convex SDK"| CV
+
+    NJ -->|"Verify session"| AUTH
+    CV -->|"Verify JWT"| AUTH
+
+    CV -->|"Create shipment"| DEL
+    CV -->|"Checkout"| BILL
+    BILL -->|"Webhook events"| CV

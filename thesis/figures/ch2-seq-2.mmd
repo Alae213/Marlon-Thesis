@@ -1,0 +1,83 @@
+sequenceDiagram
+    participant CB as Customer Browser
+    participant NJ as Next.js
+    participant CV as Convex
+    participant MA as Mobile App
+
+    Note over CB: === Part 1 — Storefront SSR ===
+
+    CB->>NJ: GET /[store-slug]
+    NJ->>CV: query: getStorefrontPageSnapshotBySlug(slug)
+    CV->>CV: Look up store by slug index
+    CV->>CV: Check store.status !== "archived"
+    alt Store not found or archived
+        CV-->>NJ: null
+        NJ-->>CB: 404 — Store not found
+    else Store active
+        CV-->>NJ: Store data + product catalog + hero + navbar
+        NJ-->>CB: Server-rendered storefront HTML (SEO metadata in head)
+    end
+
+    Note over CB: Customer browses products, adds to cart, fills checkout form
+
+    Note over CB: === Part 2 — COD Order Submission ===
+
+    CB->>CV: mutation: createPublicOrder(storeSlug, idempotencyKey, customerName, customerPhone, customerWilaya, products[], ...)
+
+    Note over CV: Step 1 — Store & Rate Limit Checks
+    CV->>CV: Resolve storeId from storeSlug
+    CV->>CV: Validate store.status !== "archived"
+    CV->>CV: Idempotency dedup — check storeIdempotencyKey index
+    alt Duplicate idempotency key
+        CV-->>CB: { orderId, orderNumber, duplicate: true }
+    end
+    CV->>CV: Rate limit — per-store window (50/10min)
+    CV->>CV: Rate limit — per-phone window (3/15min)
+    CV->>CV: Recent duplicate detection (same phone + product, 30min)
+    CV->>CV: Check blocked_phones for customerPhone
+
+    Note over CV: Step 2 — Cap Enforcement via Canonical Decision
+    CV->>CV: decideLockOnInsert(ctx, store, now)
+    CV->>CV: Read store.dailyOrderCount + dailyOrderDayKey
+    CV->>CV: Compare algiersDayKey(now) vs stored day key
+    alt Day changed
+        CV->>CV: Reset dailyOrderCount to 0
+    end
+    CV->>CV: Increment dailyOrderCount by 1
+    CV->>CV: isLocked = !subscriptionActive && newCount > FREE_DAILY_CAP (5)
+    CV-->>CV: { isLocked, counterPatch }
+
+    Note over CV: Step 3 — Order Write
+    CV->>CV: Validate customer fields (name, phone, wilaya)
+    CV->>CV: Validate product IDs + quantities
+    CV->>CV: Calculate totals (subtotal, deliveryCost, total)
+    CV->>CV: Insert orders record with isLocked flag
+    CV->>CV: upsertOrderDigest(ctx, order) — summary fields
+    CV->>CV: Counter patch — store.dailyOrderCount += 1
+    CV->>CV: Auto-assignment — resolveAssigneeMembershipId(storeId)
+
+    alt Risk assessment triggered
+        CV->>CV: Flag order for manual review
+    end
+
+    alt Auto-assigned to staff
+        CV->>CV: Patch order.assignedMembershipId
+    end
+
+    CV-->>CB: { orderId, orderNumber, totals }
+
+    CB->>NJ: Navigate to /[store-slug]/confirmation/[orderId]
+    NJ->>CV: query: getPublicOrderConfirmation(orderId)
+    CV-->>NJ: Order confirmation data (masked if isLocked)
+    NJ-->>CB: Server-rendered confirmation page
+
+    Note over CV: === Part 3 — Push Notification Trigger ===
+
+    CV->>CV: triggerNewOrderNotification(storeId, orderId)
+    CV->>CV: Fetch store owner + auto-assigned staff
+    CV->>CV: Read expoPushTokens from users table
+    CV->>CV: Build payload — no customer PII
+    CV->>CV: POST https://exp.host/--/api/v2/push/send
+    Note over CV: Payload: { type: "new_order", event: "order_created", orderId }
+    CV-->>MA: Push notification delivered
+    Note over MA: Merchant sees "New order received" on lock screen

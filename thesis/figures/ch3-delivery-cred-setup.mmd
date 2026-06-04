@@ -1,0 +1,12 @@
+graph LR
+    M["Merchant\nSettings UI"]
+    MUT["Convex\nMutation"]
+    CRYPTO["AES-256-GCM\nEncryption"]
+    DB[("deliveryCredentials\nciphertext + IV")]
+    KEY["Encryption Key\nConvex env var only"]
+
+    M -->|"API key"| MUT
+    KEY -.->|"used to encrypt"| CRYPTO
+    MUT --> CRYPTO
+    CRYPTO --> DB
+    MUT -->|"Configured\nkey not returned"| M

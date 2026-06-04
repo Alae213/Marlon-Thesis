@@ -1,0 +1,37 @@
+sequenceDiagram
+    participant AB as Agency Browser
+    participant CV as Convex
+
+    Note over AB: === Part 1 — Agency Creates Store for Client ===
+
+    AB->>CV: mutation: createStore(name, slug, description?, logo?, phone?, wilaya?)
+    CV->>CV: ctx.auth.getUserIdentity() — verify JWT
+    alt Identity not verified
+        CV-->>AB: Error: Unauthorized
+    end
+
+    CV->>CV: Check slug uniqueness
+    alt Slug exists
+        CV-->>AB: Error: Slug already taken
+    end
+
+    CV->>CV: Insert stores record (ownerId = caller, status: "active", membershipMode: "memberships_enabled")
+    CV->>CV: Insert storeTeamSettings record
+    CV->>CV: Insert storeAssignmentState record
+    Note over CV: Agency user is the store owner
+
+    CV-->>AB: { storeId, slug } — store created
+
+    Note over AB: === Part 2 — Grant Client Access ===
+
+    AB->>CV: mutation: inviteUserByEmail(storeId, clientEmail)
+    CV->>CV: assertStoreRole(ctx, storeId, "admin") — agency is owner
+    CV->>CV: Create invite for client email
+    CV-->>AB: Invite created
+
+    Note over AB: Client signs up, accepts invite → becomes staff member
+    Note over CV: Self-serve ownership transfer mutation available (Implemented)
+    Note over AB: Owner can transfer ownership to any active member via UI
+
+    Note over CV: Agency retains access to all client stores via
+    Note over CV: multi-store dashboard — can view orders, analytics, settings

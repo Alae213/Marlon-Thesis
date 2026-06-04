@@ -1,0 +1,27 @@
+graph LR
+    subgraph Dashboard["Merchant Dashboard"]
+        PM["Payment Modal\nPay 2000 DA button"]
+    end
+
+    subgraph NextJS["Next.js API"]
+        CO["POST /api/chargily/create-checkout\nbeginStoreUnlockPaymentAttempt"]
+        WH["POST /api/webhooks/chargily\nHMAC-SHA256 verify"]
+    end
+
+    subgraph Chargily["Chargily Pay"]
+        CHP["Hosted Payment Page\nCIB · EDAHABIA · Visa"]
+    end
+
+    subgraph Convex["Convex"]
+        PA[("paymentAttempts")]
+        PE[("paymentEvidence\nappend-only")]
+        ST[("store.subscription = active")]
+    end
+
+    PM -->|"POST storeId"| CO
+    CO -->|"insert intent"| PA
+    CO -->|"create session"| CHP
+    CHP -->|"merchant pays"| CHP
+    CHP -->|"checkout.paid webhook"| WH
+    WH -->|"verify + dedupe"| PE
+    PE -->|"applyCanonicalUnlock"| ST

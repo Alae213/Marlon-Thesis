@@ -1,0 +1,37 @@
+sequenceDiagram
+    participant MB as Merchant Browser
+    participant CV as Convex
+    participant DA as Delivery API
+
+    Note over MB: === Part 1 — Save Delivery Credentials ===
+
+    MB->>CV: mutation: setDeliveryIntegration(storeId, provider, credentials: { apiKey, apiToken, apiSecret, accountNumber })
+
+    CV->>CV: assertStoreOwner(ctx, storeId) — owner only
+    CV->>CV: Merge credential sources from args + existing
+    CV->>CV: Encrypt each credential field using AES-256-GCM
+    CV->>CV: Key derived from DELIVERY_CREDENTIALS_KEY env var (SHA-256)
+    CV->>CV: Write deliveryCredentials record (storeId, provider, ciphertextHex, ivHex)
+    CV->>CV: Update siteContent deliveryIntegration record
+
+    CV-->>MB: Credentials saved — never returned to client
+
+    Note over MB: === Part 2 — Dispatch Order to Carrier (Implemented) ===
+
+    MB->>CV: mutation: dispatchToDelivery(orderId, provider)
+    CV->>CV: assertOrderOwnership(ctx, orderId) — owner only
+    CV->>CV: assertOrderUnlocked(order)
+    CV->>CV: Read deliveryCredentials for (storeId, provider)
+    CV->>CV: Decrypt ciphertextHex using AES-256-GCM in-memory only
+    CV->>CV: Build carrier-specific shipment payload
+    CV->>DA: POST /{provider}/create-shipment (apiKey in header, shipment body)
+    alt Shipment created
+        DA-->>CV: 200 — shipmentId + trackingNumber
+        CV->>CV: Patch order: shipmentId, trackingNumber, status="dispatched"
+        CV->>CV: upsertOrderDigest(ctx, order)
+        CV->>CV: appendTimelineEvent(ctx, order, "dispatched", ...)
+        CV-->>MB: Shipment confirmed — order updated via subscription
+    else Carrier error
+        DA-->>CV: 4xx / 5xx
+        CV-->>MB: Error: Shipment failed — carrier response returned
+    end

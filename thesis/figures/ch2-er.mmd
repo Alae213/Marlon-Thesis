@@ -1,0 +1,418 @@
+erDiagram
+    %% ── Commerce Domain ──
+    STORES {
+        id _id PK
+        string ownerId
+        string name
+        string slug UK
+        string description
+        string billingState
+        int dailyOrderCount
+        string dailyOrderDayKey
+        int paidUntil
+        int lockedAt
+        int createdAt
+        int updatedAt
+    }
+
+    PRODUCTS {
+        id _id PK
+        string storeId FK
+        string name
+        float basePrice
+        float oldPrice
+        string description
+        json images
+        string category
+        json variants
+        boolean isArchived
+        int sortOrder
+        int createdAt
+        int updatedAt
+    }
+
+    PRODUCT_DIGESTS {
+        id _id PK
+        id productId FK
+        string storeId FK
+        string name
+        float basePrice
+        string primaryImage
+        string category
+        boolean isArchived
+        int sortOrder
+        int createdAt
+        int updatedAt
+    }
+
+    ORDERS {
+        id _id PK
+        string storeId FK
+        string orderNumber UK
+        string customerName
+        string customerPhone
+        string customerWilaya
+        string customerCommune
+        string customerAddress
+        json products
+        float subtotal
+        float deliveryCost
+        float total
+        string status
+        string codPaymentStatus
+        string trackingNumber
+        string deliveryProvider
+        json riskFlags
+        boolean isLocked
+        id checkoutAttemptId FK
+        int createdAt
+        int updatedAt
+    }
+
+    ORDER_DIGESTS {
+        id _id PK
+        id orderId FK
+        string storeId FK
+        string orderNumber
+        string customerName
+        string customerPhone
+        string customerWilaya
+        string status
+        float total
+        int productsCount
+        string primaryProductName
+        string primaryProductImage
+        json riskFlags
+        boolean isLocked
+        int createdAt
+        int updatedAt
+    }
+
+    ORDER_TIMELINE_EVENTS {
+        id _id PK
+        id orderId FK
+        string storeId FK
+        string status
+        string previousStatus
+        string actorId
+        string actorRole
+        string note
+        int createdAt
+    }
+
+    ORDER_CALL_EVENTS {
+        id _id PK
+        id orderId FK
+        string storeId FK
+        string outcome
+        string notes
+        int createdAt
+    }
+
+    CHECKOUT_ATTEMPTS {
+        id _id PK
+        string storeId FK
+        string attemptKey
+        string lifecycle
+        int productCount
+        string customerPhoneLast4
+        string customerWilaya
+        id convertedOrderId FK
+        int startedAt
+        int submittedAt
+        int convertedAt
+        int createdAt
+        int updatedAt
+    }
+
+    BLOCKED_PHONES {
+        id _id PK
+        id storeId FK
+        string normalizedPhone
+        string status
+        id blockedByOrderId FK
+        int createdAt
+        int updatedAt
+    }
+
+    SITE_CONTENT {
+        id _id PK
+        string storeId FK
+        string section
+        json content
+        int updatedAt
+    }
+
+    STORE_CUSTOMIZATION {
+        id _id PK
+        id storeId FK
+        json navbar
+        json hero
+        int createdAt
+        int updatedAt
+    }
+
+    DELIVERY_PRICING {
+        id _id PK
+        string storeId FK
+        string wilaya
+        float homeDelivery
+        float officeDelivery
+        int updatedAt
+    }
+
+    %% ── Team & Access Domain ──
+    USERS {
+        id _id PK
+        string clerkId UK
+        string email
+        string firstName
+        string lastName
+        string phone
+        string image
+        json notificationPreferences
+        json onboardingAnswers
+        int createdAt
+        int updatedAt
+    }
+
+    STORE_MEMBERSHIPS {
+        id _id PK
+        id storeId FK
+        string userId
+        string role
+        string status
+        string assignmentMode
+        int assignmentWeight
+        boolean adminSeesAllOrders
+        string grantedByUserId
+        string source
+        string permissionsVersion
+        int createdAt
+        int updatedAt
+    }
+
+    STORE_INVITES {
+        id _id PK
+        id storeId FK
+        string invitedByUserId
+        string inviteeUserId
+        string inviteeEmail
+        string status
+        string roleOnAcceptance
+        string source
+        int createdAt
+        int updatedAt
+    }
+
+    STORE_ACCESS_REQUESTS {
+        id _id PK
+        id storeId FK
+        string requesterUserId
+        string status
+        int requestedAt
+        int resolvedAt
+        id resolvedMembershipId FK
+        int updatedAt
+    }
+
+    STORE_TEAM_SETTINGS {
+        id _id PK
+        id storeId FK
+        boolean adminsCanPromoteStaff
+        boolean staffCanCreateManualOrders
+        boolean defaultAdminSeesAllOrders
+        int activityRetentionDays
+        string policyVersion
+        int createdAt
+        int updatedAt
+    }
+
+    STORE_ASSIGNMENT_STATE {
+        id _id PK
+        id storeId FK
+        int sequenceCursor
+        int sequenceRevision
+        int lastResolvedAt
+        id lastResolvedMembershipId FK
+        id lastResolvedOrderId FK
+        int createdAt
+        int updatedAt
+    }
+
+    STORE_NOTIFICATIONS {
+        id _id PK
+        string recipientUserId
+        id storeId FK
+        string type
+        string status
+        json payload
+        int readAt
+        int createdAt
+        int updatedAt
+    }
+
+    STORE_ACTIVITY_EVENTS {
+        id _id PK
+        id storeId FK
+        string actorUserId
+        string actorRole
+        string actionType
+        string targetType
+        string targetId
+        string visibility
+        json metadata
+        int createdAt
+        int retentionExpiresAt
+    }
+
+    %% ── Billing Domain ──
+    STORE_BILLING_PERIODS {
+        id _id PK
+        id storeId FK
+        string status
+        int startedAt
+        int endsAt
+        int activatedAt
+        string activationSource
+        int priceUsdCents
+        string policyVersion
+        id evidencePaymentAttemptId FK
+        string notes
+        int createdAt
+        int updatedAt
+    }
+
+    PAYMENT_ATTEMPTS {
+        id _id PK
+        id storeId FK
+        string initiatedByUserId
+        string provider
+        string purpose
+        string status
+        int amountCents
+        string currency
+        string idempotencyKey UK
+        json requestSnapshot
+        id resolvedMembershipId FK
+        int createdAt
+        int updatedAt
+        int expiresAt
+    }
+
+    PAYMENT_EVIDENCE {
+        id _id PK
+        id paymentAttemptId FK
+        id storeId FK
+        string provider
+        string eventType
+        string verificationStatus
+        string verificationMethod
+        string payloadHash
+        json payloadRedacted
+        id duplicateOfEvidenceId FK
+        int appliedAt
+        id appliedBillingPeriodId FK
+        int receivedAt
+    }
+
+    %% ── Delivery Domain ──
+    DELIVERY_CREDENTIALS {
+        id _id PK
+        id storeId FK
+        string provider
+        string algorithm
+        string ciphertextHex
+        string ivHex
+        int createdAt
+        int updatedAt
+    }
+
+    DELIVERY_DISPATCH_RATE_LIMITS {
+        id _id PK
+        string key
+        id storeId FK
+        string userId
+        int count
+        int resetAt
+        int updatedAt
+    }
+
+    DELIVERY_ANALYTICS_EVENTS {
+        id _id PK
+        id storeId FK
+        string orderId
+        string eventType
+        string provider
+        string region
+        string trackingNumber
+        string reason
+        int createdAt
+    }
+
+    DELIVERY_ANALYTICS_ROLLUPS {
+        id _id PK
+        id storeId FK
+        string dayKey
+        string provider
+        string region
+        int attempted
+        int dispatched
+        int delivered
+        int failed
+        int rts
+        int completed
+        int updatedAt
+    }
+
+    RATE_LIMIT {
+        id _id PK
+        string userId
+        string action
+        int windowStart
+        int count
+    }
+
+    %% ── Commerce Relationships ──
+    STORES ||--o{ PRODUCTS : "contains"
+    STORES ||--o{ ORDERS : "receives"
+    STORES ||--o| STORE_CUSTOMIZATION : "owns"
+    STORES ||--o{ DELIVERY_PRICING : "configures"
+    STORES ||--o{ SITE_CONTENT : "publishes"
+    STORES ||--o{ CHECKOUT_ATTEMPTS : "tracks"
+    STORES ||--o{ BLOCKED_PHONES : "maintains"
+
+    PRODUCTS ||--|| PRODUCT_DIGESTS : "summarized by"
+    ORDERS ||--|| ORDER_DIGESTS : "summarized by"
+    ORDERS ||--o{ ORDER_TIMELINE_EVENTS : "logs"
+    ORDERS ||--o{ ORDER_CALL_EVENTS : "tracks calls in"
+    CHECKOUT_ATTEMPTS ||--o| ORDERS : "converts to"
+
+    %% ── Team & Access Relationships ──
+    USERS ||--o{ STORE_MEMBERSHIPS : "holds"
+    USERS ||--o{ STORE_NOTIFICATIONS : "receives"
+
+    STORES ||--o{ STORE_MEMBERSHIPS : "grants"
+    STORES ||--o{ STORE_INVITES : "issues"
+    STORES ||--o{ STORE_ACCESS_REQUESTS : "processes"
+    STORES ||--|| STORE_TEAM_SETTINGS : "configures"
+    STORES ||--|| STORE_ASSIGNMENT_STATE : "maintains"
+    STORES ||--o{ STORE_ACTIVITY_EVENTS : "logs"
+
+    STORE_INVITES ||--o| STORE_MEMBERSHIPS : "creates on accept"
+    STORE_ACCESS_REQUESTS ||--o| STORE_MEMBERSHIPS : "creates on approve"
+
+    %% ── Billing Relationships ──
+    STORES ||--o{ STORE_BILLING_PERIODS : "has"
+    STORES ||--o{ PAYMENT_ATTEMPTS : "initiates"
+
+    PAYMENT_ATTEMPTS ||--o{ PAYMENT_EVIDENCE : "verified by"
+    PAYMENT_EVIDENCE ||--o| STORE_BILLING_PERIODS : "activates"
+
+    %% ── Delivery Relationships ──
+    STORES ||--o{ DELIVERY_CREDENTIALS : "stores encrypted"
+    STORES ||--o{ DELIVERY_DISPATCH_RATE_LIMITS : "enforces"
+    STORES ||--o{ DELIVERY_ANALYTICS_EVENTS : "records"
+    STORES ||--o{ DELIVERY_ANALYTICS_ROLLUPS : "aggregates into"
+
+    DELIVERY_ANALYTICS_EVENTS }o--|| DELIVERY_ANALYTICS_ROLLUPS : "rolled up into"

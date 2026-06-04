@@ -1,0 +1,33 @@
+graph TB
+    subgraph Clients["Clients"]
+        WEB["Web Browser\n(@clerk/nextjs)"]
+        MOB["Mobile App\n(@clerk/clerk-expo)"]
+    end
+
+    subgraph ClerkLayer["Clerk — Auth Platform"]
+        CL["Clerk SDK"]
+        JWT["JWT Issued\n(short-lived, signed)"]
+    end
+
+    subgraph Google["Google OAuth"]
+        G["Google Consent Screen\nOAuth 2.0"]
+    end
+
+    subgraph Gates["Two-Gate Security"]
+        G1["Gate 1 — Next.js Middleware\nRedirects unauthenticated routes"]
+        G2["Gate 2 — Convex Function\nVerifies JWT before any data access"]
+    end
+
+    subgraph Backend["Convex Cloud"]
+        DB[("Merchant Data")]
+    end
+
+    WEB -->|"Sign in with Google"| CL
+    MOB -->|"Sign in with Google\n(expo-web-browser)"| CL
+    CL -->|"OAuth 2.0 request"| G
+    G -->|"Authorization code"| CL
+    CL --> JWT
+    JWT -->|"attached to every request"| G1
+    JWT -->|"attached to every request"| G2
+    G2 -->|"verified → allow"| DB
+    G1 -->|"invalid → redirect to sign-in"| CL

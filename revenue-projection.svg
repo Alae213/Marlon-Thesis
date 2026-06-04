@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="760" height="470" fill="#ffffff"/>
+  <text x="380" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#1E3A8A">Year-1 monthly recurring revenue (MRR) ramp to 500 paying stores</text>
+
+  <!-- Y axis -->
+  <line x1="80" y1="60" x2="80" y2="400" stroke="#334155" stroke-width="1.5"/>
+  <line x1="80" y1="400" x2="720" y2="400" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Y gridlines + labels (MRR in DA) -->
+  <line x1="80" y1="315" x2="720" y2="315" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="80" y1="230" x2="720" y2="230" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="80" y1="145" x2="720" y2="145" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="80" y1="60"  x2="720" y2="60"  stroke="#E2E8F0" stroke-width="1"/>
+  <text x="72" y="404" text-anchor="end" font-size="10.5" fill="#64748B">0</text>
+  <text x="72" y="319" text-anchor="end" font-size="10.5" fill="#64748B">250K</text>
+  <text x="72" y="234" text-anchor="end" font-size="10.5" fill="#64748B">500K</text>
+  <text x="72" y="149" text-anchor="end" font-size="10.5" fill="#64748B">750K</text>
+  <text x="72" y="64"  text-anchor="end" font-size="10.5" fill="#64748B">1.0M</text>
+  <text x="30" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" transform="rotate(-90 30 230)">MRR (DZD)</text>
+
+  <!-- Break-even line (~100 stores = 200K DA/mo) -->
+  <line x1="80" y1="332" x2="720" y2="332" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="716" y="326" text-anchor="end" font-size="10.5" fill="#DC2626">team-sustaining break-even (~100 stores)</text>
+
+  <!-- Bars (width 36) -->
+  <g fill="#3B82F6">
+    <rect x="96"  y="393.2" width="36" height="6.8"/>
+    <rect x="149" y="383"   width="36" height="17"/>
+    <rect x="202" y="369.4" width="36" height="30.6"/>
+    <rect x="255" y="349"   width="36" height="51"/>
+    <rect x="308" y="325.2" width="36" height="74.8"/>
+    <rect x="361" y="294.6" width="36" height="105.4"/>
+    <rect x="414" y="260.6" width="36" height="139.4"/>
+    <rect x="467" y="223.2" width="36" height="176.8"/>
+    <rect x="520" y="182.4" width="36" height="217.6"/>
+    <rect x="573" y="138.2" width="36" height="261.8"/>
+    <rect x="626" y="94"    width="36" height="306"/>
+    <rect x="679" y="60"    width="36" height="340" fill="#1D4ED8"/>
+  </g>
+
+  <!-- X labels (months) and store counts -->
+  <g font-size="9.5" fill="#64748B" text-anchor="middle">
+    <text x="114" y="414">M1</text><text x="167" y="414">M2</text><text x="220" y="414">M3</text>
+    <text x="273" y="414">M4</text><text x="326" y="414">M5</text><text x="379" y="414">M6</text>
+    <text x="432" y="414">M7</text><text x="485" y="414">M8</text><text x="538" y="414">M9</text>
+    <text x="591" y="414">M10</text><text x="644" y="414">M11</text><text x="697" y="414">M12</text>
+  </g>
+  <g font-size="9" fill="#94A3B8" text-anchor="middle">
+    <text x="114" y="428">10</text><text x="167" y="428">25</text><text x="220" y="428">45</text>
+    <text x="273" y="428">75</text><text x="326" y="428">110</text><text x="379" y="428">155</text>
+    <text x="432" y="428">205</text><text x="485" y="428">260</text><text x="538" y="428">320</text>
+    <text x="591" y="428">385</text><text x="644" y="428">450</text><text x="697" y="428">500</text>
+  </g>
+  <text x="380" y="448" text-anchor="middle" font-size="10" fill="#94A3B8" font-style="italic">cumulative paying stores shown under each month</text>
+</svg>

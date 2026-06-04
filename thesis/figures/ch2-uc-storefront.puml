@@ -1,0 +1,19 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "End Customer" as Customer
+
+rectangle "Public Storefront" {
+  usecase "Browse Product Catalog" as UC15
+  usecase "Add to Cart" as UC16
+  usecase "Submit COD Order" as UC17
+
+  UC16 .> UC15 : <<include>>
+  UC17 .> UC16 : <<include>>
+}
+
+Customer --> UC15
+Customer --> UC16
+Customer --> UC17
+@enduml

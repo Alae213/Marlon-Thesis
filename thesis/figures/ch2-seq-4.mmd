@@ -1,0 +1,61 @@
+sequenceDiagram
+    participant MB as Merchant Browser
+    participant NJ as Next.js
+    participant PL as Polar
+    participant CH as Chargily Pay
+    participant CV as Convex
+
+    Note over MB: === Part 1A — Store Unlock via Polar (USD / International) ===
+
+    MB->>NJ: Click "Upgrade for $15" — POST /api/polar/create-checkout
+    NJ->>CV: mutation: initiatePolarCheckout(storeId, userId)
+    CV->>CV: Create paymentAttempts record (provider: polar, status: pending)
+    CV-->>NJ: Checkout URL
+    NJ-->>MB: Redirect to Polar hosted checkout
+
+    MB->>PL: Complete payment ($15)
+    PL-->>MB: Redirect back to dashboard
+
+    PL->>NJ: POST /api/polar/webhook — subscription.activated
+    NJ->>NJ: Verify Polar HMAC-SHA256 signature
+    alt Signature invalid
+        NJ-->>PL: 400 — Rejected
+    end
+    NJ->>CV: mutation: applyCanonicalUnlockFromPayment(paymentAttemptId, evidenceId)
+    CV->>CV: Idempotency check — paymentEvidence.appliedAt
+    CV->>CV: computePaidUntil = max(store.paidUntil, now) + 30 days
+    CV->>CV: upsertActiveBillingPeriod + clearAllOrderLocks
+    CV-->>NJ: { storeId, paidUntil }
+    NJ-->>MB: Store unlocked — all orders visible
+
+    Note over MB: === Part 1B — Store Unlock via Chargily Pay (DZD / CIB · EDAHABIA) ===
+
+    MB->>NJ: Click "Pay 2000 DA" — POST /api/chargily/create-checkout
+    NJ->>CV: mutation: beginStoreUnlockPaymentAttempt(storeId, provider: chargily)
+    CV->>CV: Create paymentAttempts record (provider: chargily, 200000 centimes, currency: dzd)
+    CV-->>NJ: Checkout URL
+    NJ-->>MB: Redirect to Chargily hosted payment page
+
+    MB->>CH: Complete payment (CIB / EDAHABIA / Visa)
+    CH-->>MB: Redirect back to dashboard
+
+    CH->>NJ: POST /api/webhooks/chargily — checkout.paid
+    NJ->>NJ: Verify Chargily HMAC-SHA256 signature (verifySignature SDK)
+    alt Signature invalid
+        NJ-->>CH: 400 — Rejected
+    end
+    NJ->>CV: mutation: applyCanonicalUnlockFromPayment(paymentAttemptId, evidenceId)
+    CV->>CV: Same idempotent pipeline as Polar
+    CV->>CV: upsertActiveBillingPeriod + clearAllOrderLocks
+    CV-->>NJ: { storeId, paidUntil }
+    NJ-->>MB: Store unlocked — all orders visible
+
+    Note over MB: === Part 2 — Subscription Expiry (Scheduled Cron) ===
+
+    Note over CV: Hourly — internal.canonicalBilling.handleSubscriptionExpiry
+
+    CV->>CV: Scan all stores where paidUntil is set AND paidUntil <= now
+    CV->>CV: Filter to stores where algiersDayKey(paidUntil) === todayKey
+    CV->>CV: Patch store: dailyOrderCount=0, dailyOrderDayKey=todayKey
+    Note over CV: Does NOT modify orders — locked orders remain unlocked
+    Note over CV: Free tier resumes: next order at 6/day will be locked

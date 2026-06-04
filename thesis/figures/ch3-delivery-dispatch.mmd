@@ -1,0 +1,19 @@
+graph LR
+    O["Merchant\nOrder UI"]
+    ACT["Convex\nAction"]
+    DB[("deliveryCredentials")]
+    CRYPTO["AES-256-GCM\nDecryption"]
+    KEY["Encryption Key\nConvex env var only"]
+
+    subgraph Adapters["Provider Adapters"]
+        Y["Yalidine"]
+        Z["ZR Express"]
+    end
+
+    O -->|"dispatch order"| ACT
+    DB -->|"ciphertext"| ACT
+    KEY -.->|"used to decrypt"| CRYPTO
+    ACT --> CRYPTO
+    CRYPTO -->|"plaintext\n(in memory only)"| ACT
+    ACT --> Y & Z
+    Y & Z -->|"tracking number"| ACT

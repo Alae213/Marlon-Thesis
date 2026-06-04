@@ -1,0 +1,22 @@
+stateDiagram-v2
+    [*] --> Pending : Customer submits order
+
+    Pending --> Confirmed : Merchant confirms via call
+    Pending --> Cancelled : Merchant cancels order
+    Pending --> Pending : Call attempted (no status change)
+
+    Confirmed --> Dispatched : Merchant dispatches to carrier
+    Confirmed --> Cancelled : Merchant cancels order
+
+    Dispatched --> Delivered : Carrier delivers to customer
+    Dispatched --> Returned : Carrier returns to sender
+
+    Delivered --> [*]
+    Cancelled --> [*]
+    Returned --> [*]
+
+    note right of Pending
+        Masked orders (daily cap exceeded)
+        remain in this state with
+        limited merchant visibility
+    end note

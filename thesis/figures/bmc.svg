@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1000" height="620" fill="#ffffff"/>
+  <text x="500" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1E3A8A">Business Model Canvas — Marlon</text>
+
+  <!-- Key Partners -->
+  <rect x="20" y="50" width="188" height="380" rx="6" fill="#EFF6FF" stroke="#3B82F6"/>
+  <text x="30" y="72" font-size="12.5" font-weight="700" fill="#1E3A8A">Key Partners</text>
+  <text x="30" y="96" font-size="10.5" fill="#1E40AF">• Yalidine, ZR Express</text>
+  <text x="30" y="114" font-size="10.5" fill="#1E40AF">  (delivery)</text>
+  <text x="30" y="134" font-size="10.5" fill="#1E40AF">• Polar (billing)</text>
+  <text x="30" y="154" font-size="10.5" fill="#1E40AF">• Clerk (auth)</text>
+  <text x="30" y="174" font-size="10.5" fill="#1E40AF">• Convex, Vercel (infra)</text>
+  <text x="30" y="194" font-size="10.5" fill="#1E40AF">• Boumerdès incubator</text>
+  <text x="30" y="214" font-size="10.5" fill="#1E40AF">• Agencies, influencers</text>
+  <text x="30" y="232" font-size="10.5" fill="#1E40AF">  (growth channel)</text>
+
+  <!-- Key Activities -->
+  <rect x="212" y="50" width="188" height="186" rx="6" fill="#F0FDF4" stroke="#16A34A"/>
+  <text x="222" y="72" font-size="12.5" font-weight="700" fill="#15803D">Key Activities</text>
+  <text x="222" y="96" font-size="10.5" fill="#166534">• Platform dev &amp; maintenance</text>
+  <text x="222" y="116" font-size="10.5" fill="#166534">• Delivery/payment integration</text>
+  <text x="222" y="136" font-size="10.5" fill="#166534">• Merchant onboarding</text>
+  <text x="222" y="156" font-size="10.5" fill="#166534">• Billing operations</text>
+  <text x="222" y="176" font-size="10.5" fill="#166534">• Support &amp; community</text>
+
+  <!-- Key Resources -->
+  <rect x="212" y="244" width="188" height="186" rx="6" fill="#F0FDF4" stroke="#16A34A"/>
+  <text x="222" y="266" font-size="12.5" font-weight="700" fill="#15803D">Key Resources</text>
+  <text x="222" y="290" font-size="10.5" fill="#166534">• SaaS platform / codebase</text>
+  <text x="222" y="310" font-size="10.5" fill="#166534">• Founding team (eng/design)</text>
+  <text x="222" y="330" font-size="10.5" fill="#166534">• Partner integrations</text>
+  <text x="222" y="350" font-size="10.5" fill="#166534">• Wilaya/commune data</text>
+  <text x="222" y="370" font-size="10.5" fill="#166534">• Incubator support</text>
+
+  <!-- Value Propositions -->
+  <rect x="404" y="50" width="188" height="380" rx="6" fill="#FEF3C7" stroke="#D97706"/>
+  <text x="414" y="72" font-size="12.5" font-weight="700" fill="#B45309">Value Propositions</text>
+  <text x="414" y="98" font-size="10.5" fill="#92400E">• Pro store in minutes,</text>
+  <text x="414" y="116" font-size="10.5" fill="#92400E">  no code / no setup</text>
+  <text x="414" y="138" font-size="10.5" fill="#92400E">• COD-native checkout</text>
+  <text x="414" y="160" font-size="10.5" fill="#92400E">• Native DZ delivery</text>
+  <text x="414" y="178" font-size="10.5" fill="#92400E">  (Yalidine / ZR)</text>
+  <text x="414" y="200" font-size="10.5" fill="#92400E">• Free tier — validate</text>
+  <text x="414" y="218" font-size="10.5" fill="#92400E">  before paying</text>
+  <text x="414" y="240" font-size="10.5" fill="#92400E">• Mobile-first, full parity</text>
+  <text x="414" y="262" font-size="10.5" fill="#92400E">• Flat fee, no commission</text>
+  <text x="414" y="284" font-size="10.5" fill="#92400E">• Modern, easy UX</text>
+
+  <!-- Customer Relationships -->
+  <rect x="596" y="50" width="188" height="186" rx="6" fill="#FCE7F3" stroke="#DB2777"/>
+  <text x="606" y="72" font-size="12.5" font-weight="700" fill="#BE185D">Customer Relationships</text>
+  <text x="606" y="96" font-size="10.5" fill="#9D174D">• Self-serve onboarding</text>
+  <text x="606" y="116" font-size="10.5" fill="#9D174D">• In-app support</text>
+  <text x="606" y="136" font-size="10.5" fill="#9D174D">• Local-language support</text>
+  <text x="606" y="156" font-size="10.5" fill="#9D174D">• Community &amp; success</text>
+  <text x="606" y="174" font-size="10.5" fill="#9D174D">  stories</text>
+
+  <!-- Channels -->
+  <rect x="596" y="244" width="188" height="186" rx="6" fill="#FCE7F3" stroke="#DB2777"/>
+  <text x="606" y="266" font-size="12.5" font-weight="700" fill="#BE185D">Channels</text>
+  <text x="606" y="290" font-size="10.5" fill="#9D174D">• Word of mouth, seller</text>
+  <text x="606" y="308" font-size="10.5" fill="#9D174D">  groups</text>
+  <text x="606" y="328" font-size="10.5" fill="#9D174D">• TikTok / Instagram</text>
+  <text x="606" y="348" font-size="10.5" fill="#9D174D">• Agency partnerships</text>
+  <text x="606" y="368" font-size="10.5" fill="#9D174D">• Mobile app &amp; website</text>
+
+  <!-- Customer Segments -->
+  <rect x="788" y="50" width="192" height="380" rx="6" fill="#EDE9FE" stroke="#7C3AED"/>
+  <text x="798" y="72" font-size="12.5" font-weight="700" fill="#6D28D9">Customer Segments</text>
+  <text x="798" y="98" font-size="10.5" fill="#5B21B6">• Solo merchants /</text>
+  <text x="798" y="116" font-size="10.5" fill="#5B21B6">  resellers, artisans</text>
+  <text x="798" y="138" font-size="10.5" fill="#5B21B6">• Micro-businesses (1–5)</text>
+  <text x="798" y="160" font-size="10.5" fill="#5B21B6">• Social-media sellers</text>
+  <text x="798" y="182" font-size="10.5" fill="#5B21B6">  (FB / Insta / TikTok)</text>
+  <text x="798" y="204" font-size="10.5" fill="#5B21B6">• Agencies (multi-store)</text>
+
+  <!-- Cost Structure -->
+  <rect x="20" y="442" width="478" height="160" rx="6" fill="#FEE2E2" stroke="#DC2626"/>
+  <text x="30" y="464" font-size="12.5" font-weight="700" fill="#B91C1C">Cost Structure</text>
+  <text x="30" y="488" font-size="10.5" fill="#991B1B">• Usage-based infrastructure (Convex / Vercel / Clerk)</text>
+  <text x="30" y="508" font-size="10.5" fill="#991B1B">• Polar transaction fees · app-store fees</text>
+  <text x="30" y="528" font-size="10.5" fill="#991B1B">• Founders' development labour</text>
+  <text x="30" y="548" font-size="10.5" fill="#991B1B">• Marketing &amp; customer support</text>
+  <text x="30" y="568" font-size="10.5" fill="#991B1B">→ ~88–95% gross margin per store</text>
+
+  <!-- Revenue Streams -->
+  <rect x="502" y="442" width="478" height="160" rx="6" fill="#DCFCE7" stroke="#16A34A"/>
+  <text x="512" y="464" font-size="12.5" font-weight="700" fill="#15803D">Revenue Streams</text>
+  <text x="512" y="488" font-size="10.5" fill="#166534">• Per-store subscription: 2,000 DA / store / month (flat)</text>
+  <text x="512" y="508" font-size="10.5" fill="#166534">• No commission on sales — fee is the only charge</text>
+  <text x="512" y="528" font-size="10.5" fill="#166534">• Billing unit = store → scales with agencies</text>
+  <text x="512" y="548" font-size="10.5" fill="#166534">• Future: premium tiers, AI/automation, advanced analytics</text>
+</svg>

@@ -1,0 +1,24 @@
+flowchart TD
+    A(["Customer submits order"]) --> B{"Store on\npaid plan?"}
+
+    B -->|"Yes"| C["Order stored\nnormally"]
+    B -->|"No"| D{"Daily cap\nreached?\n≤ 5 orders"}
+
+    D -->|"Under cap"| C
+    D -->|"Over cap"| E["Order stored\nas locked"]
+
+    C --> F(["Visible to merchant\nwith full customer details"])
+
+    E --> G["Customer details\nhidden in dashboard"]
+    G --> H{"Merchant\nupgrades\nwithin 5 days?"}
+
+    H -->|"Yes — subscribes"| I(["All locked orders\nunlocked and revealed"])
+    H -->|"No"| J(["Locked orders\npermanently deleted"])
+
+    style A fill:#e8f4fd,stroke:#4A90D9
+    style C fill:#d4edda,stroke:#28a745
+    style E fill:#fff3cd,stroke:#ffc107
+    style F fill:#d4edda,stroke:#28a745
+    style I fill:#d4edda,stroke:#28a745
+    style J fill:#f8d7da,stroke:#dc3545
+    style G fill:#fff3cd,stroke:#ffc107

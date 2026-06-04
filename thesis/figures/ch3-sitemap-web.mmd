@@ -1,0 +1,15 @@
+graph TB
+    HOME["/ — Dashboard\nStore List"] --> OBO["/oboarding\nOnboarding"]
+    HOME --> SLUG["/[slug]\nPublic Storefront"]
+    SLUG --> PROD["/[slug]/product/[id]\nProduct Detail + Checkout"]
+    HOME --> EDIT["/editor/[storeSlug]\nStore Editor"]
+    HOME --> ORD["/orders/[storeSlug]\nOrder Management"]
+    HOME --> ANAL["/analytics/[storeSlug]\nAnalytics"]
+    HOME --> INV["/invites/[inviteId]\nInvite Acceptance"]
+    HOME --> REQ["/request-access/[storeSlug]\nAccess Request"]
+
+    style SLUG fill:#e8f5e9,stroke:#4caf50
+    style PROD fill:#e8f5e9,stroke:#4caf50
+    style EDIT fill:#fff3e0,stroke:#ff9800
+    style ORD fill:#fff3e0,stroke:#ff9800
+    style ANAL fill:#fff3e0,stroke:#ff9800

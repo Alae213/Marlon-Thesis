@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="760" height="560" fill="#ffffff"/>
+
+  <!-- Column headers -->
+  <text x="255" y="38" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">HELPFUL</text>
+  <text x="565" y="38" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">HARMFUL</text>
+  <!-- Side labels -->
+  <text x="40" y="185" text-anchor="middle" font-size="14" font-weight="700" fill="#334155" transform="rotate(-90 40 185)">INTERNAL</text>
+  <text x="40" y="415" text-anchor="middle" font-size="14" font-weight="700" fill="#334155" transform="rotate(-90 40 415)">EXTERNAL</text>
+
+  <!-- Strengths (TL) -->
+  <rect x="100" y="70" width="305" height="225" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="118" y="98" font-size="17" font-weight="700" fill="#15803D">Strengths</text>
+  <text x="118" y="126" font-size="11.5" fill="#166534">• Free tier + modern UX + local fit (unique mix)</text>
+  <text x="118" y="148" font-size="11.5" fill="#166534">• Native Yalidine/ZR + full COD lifecycle</text>
+  <text x="118" y="170" font-size="11.5" fill="#166534">• Mobile-first, full web/app parity</text>
+  <text x="118" y="192" font-size="11.5" fill="#166534">• Flat fee — no commission on sales</text>
+  <text x="118" y="214" font-size="11.5" fill="#166534">• Production-ready MVP, secure architecture</text>
+  <text x="118" y="236" font-size="11.5" fill="#166534">• University-incubator backed (Decree 1275)</text>
+
+  <!-- Weaknesses (TR) -->
+  <rect x="415" y="70" width="305" height="225" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="433" y="98" font-size="17" font-weight="700" fill="#B91C1C">Weaknesses</text>
+  <text x="433" y="126" font-size="11.5" fill="#991B1B">• Pre-revenue; conversion rate unproven</text>
+  <text x="433" y="148" font-size="11.5" fill="#991B1B">• Lean founding team (limited capacity)</text>
+  <text x="433" y="170" font-size="11.5" fill="#991B1B">• New brand, no track record / social proof</text>
+  <text x="433" y="192" font-size="11.5" fill="#991B1B">• Reliant on 3rd-party delivery APIs</text>
+  <text x="433" y="214" font-size="11.5" fill="#991B1B">• COD-only — no e-payment yet</text>
+  <text x="433" y="236" font-size="11.5" fill="#991B1B">• Single-market; infra cost scales with use</text>
+
+  <!-- Opportunities (BL) -->
+  <rect x="100" y="300" width="305" height="225" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="118" y="328" font-size="17" font-weight="700" fill="#1D4ED8">Opportunities</text>
+  <text x="118" y="356" font-size="11.5" fill="#1E40AF">• Large underserved beginner segment</text>
+  <text x="118" y="378" font-size="11.5" fill="#1E40AF">• Government digital-transformation push</text>
+  <text x="118" y="400" font-size="11.5" fill="#1E40AF">• Rising smartphone penetration</text>
+  <text x="118" y="422" font-size="11.5" fill="#1E40AF">• Partnerships: carriers, agencies, influencers</text>
+  <text x="118" y="444" font-size="11.5" fill="#1E40AF">• Maghreb expansion (Morocco, Tunisia)</text>
+  <text x="118" y="466" font-size="11.5" fill="#1E40AF">• Feature expansion (AI, analytics, e-payment)</text>
+
+  <!-- Threats (BR) -->
+  <rect x="415" y="300" width="305" height="225" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="433" y="328" font-size="17" font-weight="700" fill="#B45309">Threats</text>
+  <text x="433" y="356" font-size="11.5" fill="#92400E">• Carrier API access / changing terms</text>
+  <text x="433" y="378" font-size="11.5" fill="#92400E">• Copycats once the model is proven</text>
+  <text x="433" y="400" font-size="11.5" fill="#92400E">• Incumbents (YouCan) could add a free tier</text>
+  <text x="433" y="422" font-size="11.5" fill="#92400E">• Regulatory shifts (data, e-commerce, pay)</text>
+  <text x="433" y="444" font-size="11.5" fill="#92400E">• Urban/rural digital gap, connectivity</text>
+  <text x="433" y="466" font-size="11.5" fill="#92400E">• Currency / economic instability</text>
+</svg>

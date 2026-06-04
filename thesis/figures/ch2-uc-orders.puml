@@ -1,0 +1,37 @@
+@startuml
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #EEF4FF
+  BorderColor #4A6FA5
+  ArrowColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFDE7
+  BorderColor #F9A825
+}
+skinparam rectangle {
+  BackgroundColor #F9F9F9
+  BorderColor #AAAAAA
+}
+
+left to right direction
+
+actor "Store Owner\n/ Admin" as Owner
+actor "Store Staff" as Staff
+
+rectangle "Order Operations" {
+  usecase "Process Orders" as UC10
+  usecase "Log Call Attempt" as UC11
+  usecase "Dispatch Shipment" as UC12
+
+  UC11 .> UC10 : <<extend>>
+}
+
+Owner --> UC10
+Owner --> UC11
+Owner --> UC12
+
+Staff --> UC10
+Staff --> UC11
+Staff --> UC12
+@enduml
